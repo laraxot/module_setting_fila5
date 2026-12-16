@@ -97,10 +97,3 @@ bun.lockb
 
 # Grafo di graphify: output generato e rigenerabile (graphify update .), mai versionato (ADR Xot 0058)
 docs/graphify/
-<<<<<<< .merge_file_MhzCvT
-
-# Dipendenze: mai nel repo del pacchetto, a qualsiasi profondita (ADR Xot 0044)
-node_modules/
-vendor/
-=======
->>>>>>> .merge_file_8XzrwS
