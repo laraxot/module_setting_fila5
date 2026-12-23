@@ -1,47 +1,42 @@
-# Setting Module
+# Setting — configurazioni Laraxot (in costruzione)
 
-## Overview
+Modulo scaffold per la gestione delle configurazioni applicative nell’ecosistema Laraxot: preferenze, parametri di sistema e connessioni database, ancora in costruzione.
 
-`Setting` is a **minimal nwidart/laravel-modules scaffold** for future system-configuration
-management in Quaeris Fila5. As of 2026-07-20 it has no persistence layer: no Eloquent
-models, no migrations, no Actions, no Filament resources. It is a plain resource
-controller wired to Blade views, registered via the standard module boot lifecycle
-(config, views, translations, migrations-from-empty-directory).
+## Perché esiste
 
-## What Actually Exists
+Ogni base Laraxot ha parametri da gestire senza toccare `.env` o codice: Setting sarà il mattoncino unico per questo, invece di tabelle di configurazione reinventate in ogni app.
 
-- `app/Http/Controllers/SettingController.php` — standard 7-method resource controller.
-  `store`, `update`, `destroy` are no-ops that return `204 No Content`; `index`/`create`/
-  `show`/`edit` render Blade stubs (`resources/views/index.blade.php` etc.) that print
-  `config('setting.name')`. There is no model, no request validation, no persistence.
-- `app/Providers/SettingServiceProvider.php` — boots translations, config, views,
-  factories, and migrations (the `database/migrations/` directory is currently empty).
-- `config/config.php` — static array (`name`, `version`, `description`, `author`,
-  `enabled`, `priority`). This is module metadata, not a settings-storage config.
-- `database/seeders/SettingDatabaseSeeder.php` — empty `run()`, calls nothing.
-- `routes/web.php` — `Route::resource('settings', SettingController::class)` behind
-  `auth`, `verified`.
-- `routes/api.php` — `Route::apiResource('settings', SettingController::class)` behind
-  `auth:sanctum`, prefixed `v1`.
-- `tests/Feature/` and `tests/Unit/` contain only `.gitkeep` — no tests exist yet.
+## Cosa fa
 
-## What Does Not Exist (previously documented here, not true)
+- Struttura modulo nwidart completa: `app/`, `config/`, `database/`, `lang/`, `resources/`, `routes/`, `tests/`, `docs/`.
+- Modelli presenti in `app/Models`: `Setting` e `DatabaseConnection` (uso effettivo da verificare).
+- Provider modulo e pannello Filament dichiarati in `module.json`.
 
-- No `/settings/dashboard`, `/settings/general`, `/settings/modules`,
-  `/settings/users`, `/settings/system` routes — only the standard resource
-  routes above exist.
-- No Livewire components — views are plain Blade (`x-setting::layouts.master`).
-- No real RESTful settings API beyond the stub `apiResource` (no read/write logic).
-- No user-preferences or module-specific settings storage.
+## Confini — cosa non fa
 
-## Next Steps (if this module is built out)
+- Stato scaffold: pannello, persistenza completa e API di configurazione da verificare prima di farci affidamento.
+- Non gestisce segreti di infrastruttura: credenziali e `.env` restano fuori dal modulo.
+- Non duplica le impostazioni dei singoli moduli: confini da fissare in `docs/`.
 
-Real functionality would require an Eloquent model + migration for key/value
-storage (or adopting a settings package such as `spatie/laravel-settings`),
-QueueableAction classes under `app/Actions/` for get/set/cache operations, and
-Filament resources under `app/Filament/` for admin UI — none of which exist today.
+## Stack e requisiti
 
-## Related Docs
+- PHP ^8.3 (`composer.json`: `laraxot/module_setting_fila5`, MIT).
+- Laravel con Filament 5, moduli nwidart.
 
-- [docs/00-index.md](docs/00-index.md) — documentation index
-- [Xot Module](../Xot/docs/00-index.md) — Core XotBase conventions
+## Installazione e uso
+
+Si monta come modulo in una base Laraxot; allo stato attuale va trattato come scaffold in sviluppo, non come funzionalità pronta. Dettagli in `docs/`.
+
+## Documentazione
+
+Documentazione in `docs/`.
+
+## Sviluppo
+
+- Branch di lavoro: `dev`.
+- Prima di modificare: leggere `docs/` se presente e rispettare le convenzioni Laraxot (moduli grandi e chiari, niente duplicati di dominio).
+- Contributi via issue e pull request su GitHub, con descrizione del cambiamento e verifica effettuata.
+
+## Licenza
+
+MIT (dichiarata in `composer.json` e `LICENSE`).
