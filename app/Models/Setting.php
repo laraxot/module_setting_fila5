@@ -18,7 +18,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
 
 /**
- * @property int $id
+ * @property string $id
  * @property string $group
  * @property string $name
  * @property int $locked
